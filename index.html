@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing Plans</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#eef4ff;padding:30px 15px;color:#1f2937}
+h1{text-align:center;color:#1d4ed8}
+.sub{text-align:center;color:#64748b}
+.toggle{display:flex;justify-content:center;gap:10px;margin:25px 0}
+.toggle button{padding:10px 22px;border:2px solid #2563eb;background:white;color:#2563eb;border-radius:25px;cursor:pointer;font-weight:bold;transition:.3s}
+.toggle button.active{background:#2563eb;color:white}
+.cards{display:flex;gap:20px;justify-content:center;align-items:stretch;flex-wrap:wrap;max-width:1000px;margin:auto}
+.card{position:relative;background:white;width:290px;padding:30px 25px;border-radius:16px;box-shadow:0 4px 15px rgba(0,0,0,.1);text-align:center;transition:transform .3s,box-shadow .3s;overflow:hidden}
+.card:hover{transform:translateY(-10px) scale(1.03);box-shadow:0 15px 30px rgba(0,0,0,.18)}
+.popular{border:3px solid #2563eb}
+.badge{position:absolute;top:18px;right:-38px;background:#f59e0b;color:white;padding:6px 45px;transform:rotate(45deg);font-size:13px;font-weight:bold}
+.price{font-size:42px;font-weight:bold;color:#2563eb;margin:15px 0 5px}
+.period{color:#64748b;margin-bottom:20px}
+ul{list-style:none;padding:0;text-align:left;line-height:2}
+li::before{content:"✓ ";color:#16a34a;font-weight:bold}
+.choose{width:100%;padding:13px;border:none;border-radius:9px;background:#2563eb;color:white;font-size:16px;cursor:pointer;transition:.3s}
+.choose:hover{background:#1e40af;transform:scale(1.03)}
+@media(max-width:700px){.card{width:100%;max-width:350px}}
+</style>
+</head>
+<body>
+
+<h1>Choose Your Plan</h1>
+<p class="sub">Simple pricing for everyone</p>
+
+<div class="toggle">
+<button id="monthlyBtn" class="active">Monthly</button>
+<button id="yearlyBtn">Yearly</button>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h2>Basic</h2>
+<div class="price" data-monthly="$9" data-yearly="$90">$9</div>
+<div class="period">per month</div>
+<ul><li>5 Projects</li><li>10 GB Storage</li><li>Email Support</li></ul>
+<button class="choose">Choose Basic</button>
+</div>
+
+<div class="card popular">
+<div class="badge">Popular</div>
+<h2>Pro</h2>
+<div class="price" data-monthly="$19" data-yearly="$190">$19</div>
+<div class="period">per month</div>
+<ul><li>50 Projects</li><li>100 GB Storage</li><li>Priority Support</li></ul>
+<button class="choose">Choose Pro</button>
+</div>
+
+<div class="card">
+<div class="badge">Best Value</div>
+<h2>Premium</h2>
+<div class="price" data-monthly="$29" data-yearly="$290">$29</div>
+<div class="period">per month</div>
+<ul><li>Unlimited Projects</li><li>1 TB Storage</li><li>24/7 Support</li></ul>
+<button class="choose">Choose Premium</button>
+</div>
+
+</div>
+
+<script>
+const monthlyBtn = document.getElementById("monthlyBtn");
+const yearlyBtn = document.getElementById("yearlyBtn");
+const prices = document.querySelectorAll(".price");
+const periods = document.querySelectorAll(".period");
+
+function showPrices(type) {
+  prices.forEach(function(price) {
+    price.textContent = price.dataset[type];
+  });
+  periods.forEach(function(period) {
+    period.textContent = type === "monthly" ? "per month" : "per year";
+  });
+  monthlyBtn.classList.toggle("active", type === "monthly");
+  yearlyBtn.classList.toggle("active", type === "yearly");
+}
+
+monthlyBtn.addEventListener("click", function() { showPrices("monthly"); });
+yearlyBtn.addEventListener("click", function() { showPrices("yearly"); });
+</script>
+
+</body>
+</html>
